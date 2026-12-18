@@ -55,9 +55,9 @@ def infer(model, X):
 P = np.zeros((5, len(yt)))
 prs = {}
 for k in range(5):
-    ck = torch.load(os.path.join(PIPE, "checkpoints_v3", f"v3_split_{k}_best.pt"), map_location="cpu")
+    ck = torch.load(os.path.join(PIPE, "checkpoints_v3", f"v3_split_{k}_best.pt"), map_location="cpu", weights_only=False)
     m = LayaFraudDecisionNet(**ck["config"])
-    m.load_state_dict(ck["model_state"])
+    m.load_state_dict({k.replace("_orig_mod.", ""): v for k, v in ck["model_state"].items()})
     m.to(device)
     Xs = ((Xt0 - ck["scaler_mean"]) / ck["scaler_scale"]).astype(np.float32)
     P[k] = infer(m, Xs)

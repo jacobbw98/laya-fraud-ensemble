@@ -169,9 +169,9 @@ for k in range(5):
         if bad >= PATIENCE and ep >= MIN_EPOCHS:
             print(f"split {k}: early stop ep {ep} (best {best_ep}, PR {best_pr:.4f})", flush=True)
             break
-    ck = torch.load(os.path.join(CKPT_DIR, f"v2_split_{k}_best.pt"), map_location="cpu")
+    ck = torch.load(os.path.join(CKPT_DIR, f"v2_split_{k}_best.pt"), map_location="cpu", weights_only=False)
     base = LayaFraudDecisionNet(**CFG)
-    base.load_state_dict(ck["model_state"])
+    base.load_state_dict({k.replace("_orig_mod.", ""): v for k, v in ck["model_state"].items()})
     base.to(device).eval()
     _, _, pva = metrics(base, va, Xs)
     np.savez(os.path.join(PIPE, "data_v2", f"oof_split_{k}.npz"),

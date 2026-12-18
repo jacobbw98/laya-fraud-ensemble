@@ -1,0 +1,25 @@
+=== split 0: train 1683695 (fraud 20570) / val 413600 (fraud 5067) params 5203713 compiled=True
+split 0 ep 1: train PR 0.3230 ROC 0.9394 | val PR 0.3046 ROC 0.9354
+split 0 ep 2: train PR 0.3545 ROC 0.9455 | val PR 0.3341 ROC 0.9400
+split 0 ep 3: train PR 0.3814 ROC 0.9487 | val PR 0.3574 ROC 0.9426
+split 0 ep 4: train PR 0.3966 ROC 0.9506 | val PR 0.3719 ROC 0.9452
+split 0 ep 5: train PR 0.4060 ROC 0.9519 | val PR 0.3805 ROC 0.9459
+split 0 ep 6: train PR 0.4168 ROC 0.9530 | val PR 0.3885 ROC 0.9468
+split 0 ep 7: train PR 0.4229 ROC 0.9546 | val PR 0.3960 ROC 0.9477
+split 0 ep 8: train PR 0.4268 ROC 0.9552 | val PR 0.3979 ROC 0.9484
+split 0 ep 9: train PR 0.4375 ROC 0.9562 | val PR 0.4048 ROC 0.9486
+split 0 ep 10: train PR 0.4415 ROC 0.9567 | val PR 0.4058 ROC 0.9490
+split 0 ep 11: train PR 0.4445 ROC 0.9572 | val PR 0.4085 ROC 0.9491
+split 0 ep 12: train PR 0.4443 ROC 0.9572 | val PR 0.4086 ROC 0.9492
+Traceback (most recent call last):
+  File "/mnt/lustre/koa/koastore/roell_group/Code2/laya-fraud-ensemble/03b_train_v2.py", line 172, in <module>
+    ck = torch.load(os.path.join(CKPT_DIR, f"v2_split_{k}_best.pt"), map_location="cpu")
+  File "/root/.conda/envs/cde2_env/lib/python3.10/site-packages/torch/serialization.py", line 1578, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL numpy.core.multiarray._reconstruct was not an allowed global by default. Please use `torch.serialization.add_safe_globals([numpy.core.multiarray._reconstruct])` or the `torch.serialization.safe_globals([numpy.core.multiarray._reconstruct])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+PIPELINE_EXIT=1
